@@ -2,108 +2,112 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ff5a36">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Any to GIF">
-<title>Any to GIF</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="Video to GIF">
+<title>Video to GIF</title>
+<link rel="stylesheet" href="katsuma-theme.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f4f4f4);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e6e6,#262626);--card:light-dark(#f5f5f5,#181818);--acc:#ff5a36}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-h1{font:800 44px/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:8px 0 4px;letter-spacing:-.01em}
-h1 b{color:var(--acc)}
-.sub{color:var(--mute);margin:0 0 20px}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:46vh;border-radius:24px;background:var(--acc);color:#fff;text-align:center;padding:24px;cursor:pointer;position:relative}
-.drop svg{width:72px;height:72px}
-.drop strong{font:800 26px/1.1 Archivo,sans-serif;font-stretch:112%}
-.drop span{opacity:.9}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
-.drop.over{outline:4px dashed #fff;outline-offset:-12px}
-.tip{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:16px;font-size:15px;color:var(--mute)}
-.tip b{color:var(--ink)}
-.hide{display:none!important}
-video,#out{display:block;width:100%;max-height:52vh;object-fit:contain;background:#000;border-radius:18px}
-#out{background:repeating-conic-gradient(var(--card) 0 25%,var(--bg) 0 50%) 0 0/20px 20px}
-.row{margin-top:18px}
-.row label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
-.row label output{color:var(--mute);font-weight:400}
-input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));background:var(--card);border-radius:14px;padding:4px;gap:4px}
-.seg button{border:0;background:none;color:var(--ink);font:600 15px Inter,sans-serif;min-height:40px;border-radius:10px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0003}
-.btn{display:block;width:100%;border:0;border-radius:16px;min-height:56px;font:800 19px Archivo,sans-serif;font-stretch:112%;background:var(--acc);color:#fff;cursor:pointer;margin-top:22px;text-align:center;text-decoration:none;line-height:56px}
-.btn.alt{background:var(--card);color:var(--ink)}
-.btn:disabled{opacity:.5}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.bar{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:22px}
-.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
-#status{text-align:center;color:var(--mute);margin-top:10px;min-height:24px}
-.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:8px}
-.err{color:var(--acc);font-weight:600}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.hide { display: none !important; }
+.drop {
+  display: block; position: relative; text-align: center; padding: 2.5rem 1rem;
+  border: 1px dashed var(--rule); border-radius: 8px; margin: 0 0 1rem; cursor: pointer;
+}
+.drop.over { border-color: var(--link); background: var(--wash); }
+.drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.drop span { display: block; margin-top: .25rem; }
+.drop .button { display: inline-block; pointer-events: none; }
+video, #out {
+  display: block; width: 100%; max-height: 50vh; object-fit: contain;
+  background: var(--wash); border: 1px solid var(--rule); border-radius: 8px;
+}
+.field { margin-top: 1.25rem; }
+.field label { display: flex; justify-content: space-between; }
+input[type=range] { width: 100%; height: 32px; margin: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: .5rem; }
+.seg button { border-color: var(--rule); color: var(--ink); }
+.seg button[aria-pressed=true] { border-color: var(--link); color: var(--link); }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+.bar { height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--link); }
+#status { margin-top: .5rem; }
+.meta { display: flex; justify-content: space-between; margin-top: .5rem; }
+.err { color: var(--ink); }
+@media (max-width: 480px) { .actions > * { flex: 1 1 100%; } .seg button { flex: 1; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Any to <b>GIF</b></h1>
-  <p class="sub">Turn a video or Live Photo into a GIF. Everything stays on your phone.</p>
+<div class="page">
+  <header class="top">
+    <a href="https://katsuma.ca/">Home</a>
+    <nav><a href="./" aria-current="page">Video to GIF</a></nav>
+  </header>
+
+  <h1>Video to GIF</h1>
+  <p class="muted">I made this to turn a video or Live Photo into a GIF. It all runs in your browser, so nothing is uploaded.</p>
 
   <section id="pick">
+    <h2>Choose a video</h2>
     <label class="drop" id="drop">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>
-      <strong>Choose a video</strong>
-      <span>From Photos, Files, or drag one here</span>
-      <input id="file" type="file" accept="video/*,image/*">
+      <span class="button primary">Choose a video</span>
+      <span class="muted">From Photos or Files, or drop one here</span>
+      <input id="file" type="file" accept="video/*,image/*" aria-label="Choose a video">
     </label>
-    <div class="tip"><b>Live Photo?</b> Open it in Photos, tap the share button, then <b>Save as Video</b>. Pick that video here. (Live Photos come into the browser as a still, so this step keeps the motion.)</div>
     <p id="pickErr" class="err"></p>
+    <h3>Live Photos</h3>
+    <p class="muted">Open the photo in Photos, tap Share, then Save as Video. Pick that video here. The browser only gets the still image otherwise.</p>
   </section>
 
   <section id="edit" class="hide">
+    <h2>Trim and settings</h2>
     <video id="vid" playsinline muted loop autoplay></video>
-    <div class="row">
+    <div class="field">
       <label for="start">Start <output id="startO">0.0s</output></label>
       <input id="start" type="range" min="0" max="0" step="0.1" value="0">
     </div>
-    <div class="row">
+    <div class="field">
       <label for="len">Length <output id="lenO">3.0s</output></label>
       <input id="len" type="range" min="0.5" max="10" step="0.1" value="3">
     </div>
-    <div class="row">
+    <div class="field">
       <label>Size</label>
       <div class="seg" data-k="size"><button data-v="240">Small</button><button data-v="360">Medium</button><button data-v="480">Large</button></div>
     </div>
-    <div class="row">
+    <div class="field">
       <label>Smoothness</label>
       <div class="seg" data-k="fps"><button data-v="8">Choppy</button><button data-v="12">Normal</button><button data-v="20">Smooth</button></div>
     </div>
-    <div class="row">
+    <div class="field">
       <label>Speed</label>
-      <div class="seg" data-k="speed"><button data-v="0.5">½×</button><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="-1">Boomerang</button></div>
+      <div class="seg" data-k="speed"><button data-v="0.5">Half</button><button data-v="1">Normal</button><button data-v="2">Double</button><button data-v="-1">Boomerang</button></div>
     </div>
-    <button class="btn" id="make">Make GIF</button>
-    <button class="btn alt" id="again1">Choose another</button>
+    <div class="actions">
+      <button class="primary" id="make">Make GIF</button>
+      <button class="quiet" id="again1">Choose another</button>
+    </div>
   </section>
 
   <section id="work" class="hide">
+    <h2>Working</h2>
     <div class="bar"><i id="barI"></i></div>
-    <p id="status">Getting frames…</p>
+    <p id="status" class="muted">Getting frames…</p>
   </section>
 
   <section id="done" class="hide">
+    <h2>Your GIF</h2>
     <img id="out" alt="Your GIF">
-    <div class="meta"><span id="dims"></span><span id="size"></span></div>
-    <button class="btn" id="save">Save GIF</button>
-    <a class="btn hide" id="dl" download="animation.gif">Download</a>
-    <p class="sub" id="saveTip" style="margin-top:10px;text-align:center">Tip: you can also press and hold the GIF to save or copy it.</p>
-    <button class="btn alt" id="back">Adjust</button>
-    <button class="btn alt" id="again2">New video</button>
+    <div class="meta muted"><span id="dims"></span><span id="size"></span></div>
+    <div class="actions">
+      <button class="primary" id="save">Save GIF</button>
+      <a class="button primary hide" id="dl" download="animation.gif">Download GIF</a>
+      <button class="quiet" id="back">Adjust</button>
+      <button class="quiet" id="again2">New video</button>
+    </div>
+    <p id="saveTip" class="muted" style="margin-top:1rem">You can also press and hold the GIF (or right-click it) to save or copy it.</p>
   </section>
-</main>
+
+  <footer>Made by Katsuma. Runs entirely in your browser.</footer>
+</div>
 
 <script type="module">
 import { GIFEncoder, quantize, applyPalette } from './gifenc.esm.js';
